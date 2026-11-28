@@ -6,9 +6,11 @@ class Goblin:
         self.defesa = defesa
         self.xp_dado = xp_dado
 class Lobo:
-    def __init__(self, nome='lobo', vida=100, ataque=15, defesa=10):
+    def __init__(self, nome='lobo', vida=100, ataque=15, defesa=10, xp_dado= 100):
         self.nome = nome
         self.vida = vida
         self.ataque = ataque
         self.defesa = defesa
+        self.xp_dado = xp_dado
+        
 
