@@ -6,4 +6,9 @@ class personagem:
         self.defesa= defesa
         self.nivel= 1
         self.xp= 0
+
+    def atacar(self, goblin):
+        goblin.vida -= self.ataque
+        print(f'{self.nome} - vida: {self.vida}')
+    
     
