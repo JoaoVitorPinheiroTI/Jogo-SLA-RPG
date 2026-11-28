@@ -6,6 +6,4 @@ class personagem:
         self.defesa= defesa
         self.nivel= 1
         self.xp= 0
-
-    def atacar(self, alvo):
     
