@@ -8,10 +8,15 @@ class Personagem:
         self.xp= 0
 
     def atacar(self, inimigo):
+        if inimigo.vida <= 0:
+            return
         inimigo.vida -= self.ataque
         print(f'{self.nome} - vida: {self.vida}')
         if inimigo.vida <= 0:
             self.xp += inimigo.xp_dado
             print(f'{inimigo.nome}')
-    
+
+    def meu_nivel(self):
+        if self.xp >= 100:
+            self.xp -= 100
     
