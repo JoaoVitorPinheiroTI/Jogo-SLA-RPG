@@ -1,3 +1,4 @@
+
 class Goblin:
     def __init__(self, nome='goblin', vida=100, ataque= 5, defesa=6, xp_dado= 50):
         self.nome = nome
@@ -50,4 +51,5 @@ class Boss :
 
 
         
+
 

@@ -1,3 +1,4 @@
+
 class Personagem:
     def __init__(self, nome, vida=100, ataque=10, defesa=5):
         self.nome = nome
