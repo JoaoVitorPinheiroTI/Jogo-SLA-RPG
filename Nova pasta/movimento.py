@@ -1,5 +1,6 @@
 import random
 from personagem import Personagem
+from personagem import Meu_nivel
 
 encontro = []
 while True:
@@ -15,10 +16,12 @@ while True:
         dado = random.randint(1, 9)
         
         if dado <=3 :
-           print(f'{dado}Você foi azarado')
+           print(f'o valor do dado foi {dado} Você foi azarado')
         if dado >=4 :
-           print (f'{dado} Por pouco')
+           print (f'o valor do dado foi {dado} Por pouco')
         if dado >=8 :
-           print (f'{dado}Sortudo')           
-        
+           print (f'o valor do dado foi {dado} boa ')    
+        if dado == 9 :
+           print (f'o valor do dado foi {dado} Sortudoo ')       
+           Personagem 
         
