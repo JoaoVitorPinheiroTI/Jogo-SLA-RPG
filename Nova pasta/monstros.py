@@ -6,28 +6,37 @@ class Inimigo:
         self.ataque = ataque                              #Status
         self.defesa = defesa
         self.xp_dado = xp_dado
+    @property
+    def vivo(self):
+        return self.vida > 0
 
     def atacar(self, inimigo):
-        dano = max(0, self.ataque - self.defesa)          #Nunca pode ser negativo, prestar atenção.
-        inimigo.vida -= dano
+        dano = max(1, self.ataque *100/ (100 + inimigo.defesa))         
+        inimigo.vida = max(0, inimigo.vida - dano)
         print(f'{self.nome} atacou! {inimigo.nome} e causou {dano} de dano!')
 
+import random
 
 class Goblin(Inimigo):
     def __init__(self):
-        super().__init__(self, nome='goblin', vida=40, ataque=8, defesa= 3, xp_dado=30)
+        super().__init__(nome='goblin', vida=40, ataque=8, defesa= 3, xp_dado=30)
 
 class Lobo(Inimigo) :
+    def atacar(self, inimigo):
+        super().atacar(Inimigo)
+        if random.random() < 0.3:   # 30% de chance de ocorrer!
+            print('O lobo usa mordida sangrenta! ataque duplo!')
+            super().atacar(inimigo)
     def __init__(self):
-        super().__init__(self, nome='lobo de sangue', vida=120, ataque=24, defesa= 10, xp_dado=80)
+        super().__init__(nome='lobo de sangue', vida=120, ataque=24, defesa= 10, xp_dado=80)
 
 class Jacare(Inimigo) :
     def __init__(self):
-        super().__init__(self, nome='Jacaré', vida=220, ataque=36, defesa= 22, xp_dado=180)
+        super().__init__(nome='Jacaré', vida=220, ataque=36, defesa= 22, xp_dado=180)
 
 class Golem(Inimigo) :
     def __init__(self):
-        super().__init__(self, nome='Golem demonico', vida=450, ataque=45, defesa= 30, xp_dado=500)
+        super().__init__(nome='Golem demonico', vida=450, ataque=45, defesa= 30, xp_dado=500)
 
         
 
