@@ -19,4 +19,9 @@ class Personagem:
     def meu_nivel(self):
         if self.xp >= 100:
             self.xp -= 100
+            self.nivel += 1
+            self.ataque += 10
+            self.defesa += 5
+            self.vida += 25
+            print(f'{self.nome} subiu para o nível {self.nivel}!')
     
