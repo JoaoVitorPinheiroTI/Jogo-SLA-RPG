@@ -6,11 +6,11 @@ while True:
    frente = print ('Frente')
    direita= print ('Direita')
    esquerda = print ('Esquerda')
-   acao = input ('Escolha qual caminho Seguir Jovem aventureiro: ')
+   input ('Escolha qual caminho Seguir Jovem aventureiro: ')
    
 
    if Personagem:
-      acao == frente 
+      input == frente 
       dado = random.randint(1, 9)
       if dado <=3 :
                azar = print(f'o valor do dado foi {dado} Você foi azarado')
