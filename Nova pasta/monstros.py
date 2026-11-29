@@ -1,14 +1,14 @@
 
 class Inimigo:
+    @property
+    def vivo(self):
+        return self.vida > 0    # define se meu monstro está vivo ou morto!
     def __init__(self, nome, vida, ataque, defesa, xp_dado):                       
         self.nome = nome
         self.vida = vida 
         self.ataque = ataque                              #Status
         self.defesa = defesa
         self.xp_dado = xp_dado
-    @property
-    def vivo(self):
-        return self.vida > 0
 
     def atacar(self, inimigo):
         dano = max(1, self.ataque *100/ (100 + inimigo.defesa))         
@@ -51,6 +51,7 @@ class Golem(Inimigo) :
                 dano = self.ataque - self.defesa
 
         
+
     def __init__(self):
         super().__init__(nome='Golem demonico', vida=450, ataque=45, defesa= 30, xp_dado=500)
 
