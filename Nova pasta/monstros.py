@@ -1,6 +1,6 @@
 
-class Goblin:
-    def __init__(self, nome='goblin', vida=100, ataque= 5, defesa=6, xp_dado= 50):
+class Inimigo:
+    def __init__(self, nome, vida, ataque, defesa, xp_dado):
         self.nome = nome
         self.vida = vida
         self.ataque = ataque
@@ -11,44 +11,21 @@ class Goblin:
         inimigo.vida -= self.ataque
         print(f'{self.nome} atacou! {inimigo.nome} - vida: {inimigo.vida}')
 
+class Goblin(Inimigo):
+    def __init__(self):
+        super().__init__(self, nome='goblin', vida=40, ataque=8, defesa= 3, xp_dado=30)
 
+class Lobo(Inimigo) :
+    def __init__(self):
+        super().__init__(self, nome='lobo de sangue', vida=120, ataque=24, defesa= 10, xp_dado=80)
 
-class Lobo:
-    def __init__(self, nome='lobo', vida=250, ataque=25, defesa=18, xp_dado= 100):
-        self.nome = nome
-        self.vida = vida
-        self.ataque = ataque
-        self.defesa = defesa
-        self.xp_dado = xp_dado
+class Jacare(Inimigo) :
+    def __init__(self):
+        super().__init__(self, nome='Jacaré', vida=220, ataque=36, defesa= 22, xp_dado=180)
 
-    def atacar(self, inimigo):
-            inimigo.vida -= self.ataque
-            print(f'{self.nome} atacou! {inimigo.nome} - vida: {inimigo.vida}')
-
-class Jacare :
-    def __init__(self, nome='Jacaré', vida=400, ataque=47, defesa=30, xp_dado= 230):
-        self.nome = nome
-        self.vida = vida
-        self.ataque = ataque
-        self.defesa = defesa
-        self.xp_dado = xp_dado
-
-    def atacar(self, inimigo):
-            inimigo.vida -= self.ataque
-            print(f'{self.nome} atacou! {inimigo.nome} - vida: {inimigo.vida}')
-
-class Boss :
-    def __init__(self, nome='Azazel', vida=1250, ataque=390, defesa=450, xp_dado= 1000):
-        self.nome = nome
-        self.vida = vida
-        self.ataque = ataque
-        self.defesa = defesa
-        self.xp_dado = xp_dado
-
-    def atacar(self, inimigo):
-            inimigo.vida -= self.ataque
-            print(f'{self.nome} atacou! {inimigo.nome} - vida: {inimigo.vida}')
-
+class Golem(Inimigo) :
+    def __init__(self):
+        super().__init__(self, nome='Golem demonico', vida=450, ataque=45, defesa= 30, xp_dado=500)
 
         
 
