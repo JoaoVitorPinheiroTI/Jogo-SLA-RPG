@@ -1,32 +1,17 @@
 from monstros import Goblin
 import random
 from personagem import Personagem
-while True:
-   
-   frente = print ('Frente')
-   direita= print ('Direita')
-   esquerda = print ('Esquerda')
-   input ('Escolha qual caminho Seguir Jovem aventureiro: ')
-   
+def Batalha(personagem, monstro):
+    print(f'\n você encontro {monstro.nome}')
+    while personagem.esta_vivo and monstro.esta_vivo:
+        escolha_combate = input ('escolha 1-Atacar \n 2-atacar:')
+        if escolha_combate == 1 :
+            personagem.atacar(monstro)
+            if monstro.esta_vivo():
+               monstro.atacar(personagem)
 
-   if Personagem:
-      input == frente 
-      dado = random.randint(1, 9)
-      if dado <=3 :
-               azar = print(f'o valor do dado foi {dado} Você foi azarado')
-      if dado >=4 :
-               pouco = print (f'o valor do dado foi {dado} Por pouco')
-                     
-      if dado >=8 :
-               boa = print (f'o valor do dado foi {dado} boa ')    
-      if dado == 9 :
-               Sortudo = print (f'o valor do dado foi {dado} Sortudoo ')       
-      def encontro ():  
-            if dado in azar:
-              encontro == Goblin
-   
-
-        
-        
-       
+         
+         elif escolha_combate == 2 :
+               if random.randint(1,9):
+                
         
