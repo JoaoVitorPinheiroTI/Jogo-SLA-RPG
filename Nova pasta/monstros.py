@@ -27,14 +27,30 @@ class Lobo(Inimigo) :
         if random.random() < 0.3:   # 30% de chance de ocorrer!
             print('O lobo usa mordida sangrenta! ataque duplo!')
             super().atacar(inimigo)
+    
     def __init__(self):
         super().__init__(nome='lobo de sangue', vida=120, ataque=24, defesa= 10, xp_dado=80)
 
 class Jacare(Inimigo) :
+    def atacar(self, inimigo):
+        super().atacar(inimigo)
+        if random.random() < 0.2:    # 20% de chance de ocorrer!
+            print('O Jacaré usou o ataque de mandibula rotatoria!')
+            super().atacar(inimigo)
+    
     def __init__(self):
         super().__init__(nome='Jacaré', vida=220, ataque=36, defesa= 22, xp_dado=180)
 
 class Golem(Inimigo) :
+    def atacar(self, inimigo):
+            super().atacar(inimigo)
+            if random.random() < 0.01:
+                dano = (self.ataque * 4) - inimigo.defesa
+                print(f'{self.nome} usa Golpe Mortal!')
+            else:
+                dano = self.ataque - self.defesa
+
+        
     def __init__(self):
         super().__init__(nome='Golem demonico', vida=450, ataque=45, defesa= 30, xp_dado=500)
 
