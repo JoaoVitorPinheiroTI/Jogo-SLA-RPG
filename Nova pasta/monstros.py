@@ -19,5 +19,11 @@ class Lobo:
         self.ataque = ataque
         self.defesa = defesa
         self.xp_dado = xp_dado
+
+    def atacar(self, inimigo):
+            inimigo.vida -= self.ataque
+            print(f'{self.nome} atacou! {inimigo.nome} - vida: {inimigo.vida}')
+
+
         
 
