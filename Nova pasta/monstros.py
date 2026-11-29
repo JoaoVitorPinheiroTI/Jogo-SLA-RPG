@@ -1,15 +1,17 @@
 
 class Inimigo:
-    def __init__(self, nome, vida, ataque, defesa, xp_dado):
+    def __init__(self, nome, vida, ataque, defesa, xp_dado):                       
         self.nome = nome
-        self.vida = vida
-        self.ataque = ataque
+        self.vida = vida 
+        self.ataque = ataque                              #Status
         self.defesa = defesa
         self.xp_dado = xp_dado
 
     def atacar(self, inimigo):
-        inimigo.vida -= self.ataque
-        print(f'{self.nome} atacou! {inimigo.nome} - vida: {inimigo.vida}')
+        dano = max(0, self.ataque - self.defesa)          #Nunca pode ser negativo, prestar atenção.
+        inimigo.vida -= dano
+        print(f'{self.nome} atacou! {inimigo.nome} e causou {dano} de dano!')
+
 
 class Goblin(Inimigo):
     def __init__(self):
