@@ -18,7 +18,11 @@ class Inimigo:
             return
         dano = max(1, self.ataque - inimigo.defesa)
         inimigo.vida = max(0, inimigo.vida - dano)
-        print(f"{self.nome} causou {dano} de dano em {inimigo.nome}!")
+        print(
+    f"{self.nome} causou {dano} de dano em {inimigo.nome}! "
+    f"Vida restante: {inimigo.vida}/{inimigo.vida_maxima}"
+)
+
 
 class Goblin(Inimigo):
     def __init__(self):
@@ -30,9 +34,10 @@ class Lobo(Inimigo):
         if not self.esta_vivo or not inimigo.esta_vivo:
             return
         super().atacar(inimigo)
-        if random.random() < 0.3:  # 30% de chance de ocorrer!
-            print("O lobo usa mordida sangrenta! ataque duplo!")
-            super().atacar(inimigo)
+
+        if inimigo.esta_vivo and random.random() < 0.3:
+            print("O lobo usa mordida sangrenta! Ataque duplo!")
+        super().atacar(inimigo)
 
     def __init__(self):
         super().__init__(
@@ -58,9 +63,10 @@ class Golem(Inimigo):
         if not self.esta_vivo or not inimigo.esta_vivo:
             return
         if random.random() < 0.01:  # 1% de chance de ocorrer!
-            dano = max((self.ataque * 4) - inimigo.defesa)
+            dano = max((1, self.ataque * 4) - inimigo.defesa)
             inimigo.vida = max(inimigo.vida - dano, 0)
             print(f"{self.nome} usa Golpe Mortal!")
+            print(f"Vida restante de {inimigo.nome}: {inimigo.vida}")
         else:
             super().atacar(inimigo)
 
@@ -68,5 +74,6 @@ class Golem(Inimigo):
         super().__init__(
             nome="Golem demonico", vida=450, ataque=45, defesa=30, xp_dado=500
         )
+
 
 print()

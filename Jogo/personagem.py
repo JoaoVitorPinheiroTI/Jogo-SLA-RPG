@@ -1,0 +1,52 @@
+class Personagem:
+    def __init__(self, nome, vida=100, ataque=10, defesa=5):
+        self.nome = nome
+        self.vida_maxima = vida
+        self.vida = vida
+        self.ataque = ataque
+        self.defesa = defesa
+        self.nivel = 1
+        self.xp = 0
+
+    @property
+    def esta_vivo(self):
+        return self.vida > 0
+
+    def mostrar_status(self):
+        print(f"\n--- Status de {self.nome} ---")
+        print(f"Vida: {self.vida}/{self.vida_maxima}")
+        print(f"Nível: {self.nivel}")
+        print(f"XP: {self.xp}/100")
+        print(f"Ataque: {self.ataque}")
+        print(f"Defesa: {self.defesa}")
+
+    def atacar(self, inimigo):
+        if not self.esta_vivo or not inimigo.esta_vivo:
+            return
+
+        # Garante que o ataque cause pelo menos 1 de dano.
+        dano = max(1, self.ataque - inimigo.defesa)
+        inimigo.vida = max(0, inimigo.vida - dano)
+
+        print(
+            f"{self.nome} causou {dano} de dano em {inimigo.nome} "
+            f"(vida restante: {inimigo.vida})"
+        )
+
+        if not inimigo.esta_vivo:
+            self.xp += inimigo.xp_dado
+            print(f"{inimigo.nome} foi derrotado! +{inimigo.xp_dado} XP")
+            self.meu_nivel()
+
+    def meu_nivel(self):
+        while self.xp >= 100:
+            self.xp -= 100
+            self.nivel += 1
+            self.ataque += 10
+            self.defesa += 5
+
+            # Aumenta a vida máxima e recupera 25 pontos de vida.
+            self.vida_maxima += 25
+            self.vida = min(self.vida + 25, self.vida_maxima)
+
+            print(f"{self.nome} subiu para o nível {self.nivel}!")
