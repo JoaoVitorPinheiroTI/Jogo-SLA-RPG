@@ -36,7 +36,7 @@ def Movimento(personagem):
         if caminho == "1" or "2" or "3":
             dado = random.randint(1,20)
             if dado <10:
-                batalha(personagem, Goblin())
+                batalha(personagem, Inimigo.Goblin())
             elif dado <=19:
                 combate = str(input(f"Grande Heroi {personagem.nome} Você deseja batalhar?\n SIM \n NAO"))
                 if combate == "SIM":
