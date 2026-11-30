@@ -14,7 +14,7 @@ Um RPG de terminal em Python, criado por dois amigos como projeto de aprendizado
 É necessário ter o Python 3 instalado. No terminal, na pasta raiz do projeto, execute:
 
 ```powershell
-python "Nova pasta/main.py"
+python "Jogo/main.py"
 ```
 
 > **Estado atual:** o jogo ainda não inicia corretamente. O arquivo `movimento.py` contém código incompleto, e o fluxo de combate precisa de ajustes. O comando acima será o ponto de entrada após essas correções.
