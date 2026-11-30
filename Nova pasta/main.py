@@ -1,6 +1,6 @@
 from personagem import Personagem
 from monstros import Goblin
-from movimento import Batalha
+from movimento import Movimento
 
 banner = r"""
  ____   _         _       ____   ____    ____
@@ -13,13 +13,15 @@ banner = r"""
 print(banner)
 print('Versão v0.1 \n')
 
-
+movimento = Movimento
 heroi = Personagem('Atlas')
 goblin = Goblin()
+while True:
+    print('Bem vindo ao nosso Rpg de texto bora textar macaco!!!')
 
-while Personagem.vida >=1 or Goblin.vida >=1:
-    heroi.atacar(goblin)
+    comeco = int(input('Escolha as Opçoes:\n 1- Iniciar o Jogo\n  2- Sair\n'))
+    if comeco == 1: 
+        Personagem(Movimento)
+        
 
-    print(heroi.xp)  
-    print()
 
