@@ -14,7 +14,7 @@ class Personagem:
     def atacar(self, inimigo):
         if not self.esta_vivo or not inimigo.esta_vivo:
             return
-        dano = max(self.ataque - inimigo.defesa)
+        dano = max(1, self.ataque - inimigo.defesa)
         inimigo.vida = max(inimigo.vida - dano, 0)
         print(
             f"{self.nome} causou {dano} de dano em {inimigo.nome} (vida: {inimigo.vida})"

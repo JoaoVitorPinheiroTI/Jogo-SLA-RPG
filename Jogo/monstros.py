@@ -58,7 +58,7 @@ class Golem(Inimigo):
         if not self.esta_vivo or not inimigo.esta_vivo:
             return
         if random.random() < 0.01:  # 1% de chance de ocorrer!
-            dano = max((self.ataque * 4) - inimigo.defesa)
+            dano = max((1, self.ataque * 4) - inimigo.defesa)
             inimigo.vida = max(inimigo.vida - dano, 0)
             print(f"{self.nome} usa Golpe Mortal!")
         else:
