@@ -1,7 +1,7 @@
 
 class Personagem:
     @property
-    def vivo(self):
+    def esta_vivo(self):
         return self.vida > 0   # define se meu personagem está vivo ou morto!
     
     def __init__(self, nome, vida=100, ataque=10, defesa=5):

@@ -7,7 +7,7 @@ class Inimigo:
         self.defesa = defesa
         self.xp_dado = xp_dado
     @property
-    def vivo(self):
+    def esta_vivo(self):
         return self.vida > 0
 
     def atacar(self, inimigo):
