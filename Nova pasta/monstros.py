@@ -1,5 +1,11 @@
 
 class Inimigo:
+<<<<<<< HEAD
+=======
+    @property
+    def vivo(self):
+        return self.vida > 0    # define se meu monstro está vivo ou morto!
+>>>>>>> parent of 1d5c0fc (Corrigir atributos de combate e habilidades dos inimigos)
     def __init__(self, nome, vida, ataque, defesa, xp_dado):                       
         self.nome = nome
         self.vida = vida 
@@ -49,6 +55,11 @@ class Golem(Inimigo) :
                 print(f'{self.nome} usa Golpe Mortal!')
             else:
                 dano = self.ataque - self.defesa
+<<<<<<< HEAD
+=======
+
+        
+>>>>>>> parent of 1d5c0fc (Corrigir atributos de combate e habilidades dos inimigos)
 
         
     def __init__(self):
