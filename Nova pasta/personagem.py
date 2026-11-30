@@ -1,7 +1,11 @@
 
 class Personagem:
     @property
+<<<<<<< HEAD
     def esta_vivo(self):
+=======
+    def vivo(self):
+>>>>>>> parent of 1d5c0fc (Corrigir atributos de combate e habilidades dos inimigos)
         return self.vida > 0   # define se meu personagem está vivo ou morto!
     
     def __init__(self, nome, vida=100, ataque=10, defesa=5):
@@ -13,11 +17,19 @@ class Personagem:
         self.xp= 0
 
     def atacar(self, inimigo):
+<<<<<<< HEAD
         if inimigo.vida <= 0:
             return
         dano = max(self.ataque - inimigo.defesa)
         inimigo.vida -= dano
         print(f'{self.nome} - vida: {self.vida}')
+=======
+        if not self.vivo or not inimigo.vivo:
+            return
+        dano = max(self.ataque - inimigo.defesa)
+        inimigo.vida = max(inimigo.vida - dano, 0)
+        print(f'{self.nome} causou {dano} de dano em {inimigo.nome} (vida: {inimigo.vida})')
+>>>>>>> parent of 1d5c0fc (Corrigir atributos de combate e habilidades dos inimigos)
         if inimigo.vida <= 0:
             self.xp += inimigo.xp_dado
             print(f'{inimigo.nome} foi derrotado! +{inimigo.xp_dado} XP')
