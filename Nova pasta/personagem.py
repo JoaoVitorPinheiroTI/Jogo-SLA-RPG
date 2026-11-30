@@ -32,3 +32,5 @@ class Personagem:
             self.defesa += 5
             self.vida += 25
             print(f"{self.nome} subiu para o nível {self.nivel}!")
+
+print()

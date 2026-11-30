@@ -21,5 +21,5 @@ while Personagem.vida >=1 or Goblin.vida >=1:
     heroi.atacar(goblin)
 
     print(heroi.xp)  
-    
+    print()
 

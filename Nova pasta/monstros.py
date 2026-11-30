@@ -68,3 +68,5 @@ class Golem(Inimigo):
         super().__init__(
             nome="Golem demonico", vida=450, ataque=45, defesa=30, xp_dado=500
         )
+
+print()

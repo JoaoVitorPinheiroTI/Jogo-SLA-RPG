@@ -36,3 +36,5 @@ def Movimento(personagem):
         Caminho = int (input (f"Escolha sabiamente {personagem.nome}  \n 1: para Frente \n\n 1: para Diereita \n\n 1: para Esquerda \n "))
 
         if cami
+
+        print()
