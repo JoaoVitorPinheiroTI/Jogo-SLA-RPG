@@ -9,6 +9,7 @@ class Inimigo:
     def __init__(self, nome, vida, ataque, defesa, xp_dado):
         self.nome = nome
         self.vida = vida
+        self.vida_maxima = vida
         self.ataque = ataque  # Status
         self.defesa = defesa
         self.xp_dado = xp_dado
