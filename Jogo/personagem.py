@@ -1,5 +1,5 @@
 from monstros import Inimigo
-inimigo = Inimigo
+inimigo = Inimigo()
 
 class Personagem:
     def __init__(self, nome, vida=100, ataque=10, defesa=5):
