@@ -1,14 +1,13 @@
-from monstros import Inimigo, Goblin, Lobo, Jacare, Golem
+from monstros import  Goblin, Lobo, Jacare, Golem
 import random
-from personagem import Personagem
 
 
-personagem = Personagem()
 
-inimigos =  [Goblin, Lobo, Jacare, Golem](Inimigo)
 
-def inimigos_aleatorio(personagem, inimigos):
-        
+
+
+def inimigos_aleatorio(personagem):
+
         if personagem.nivel <=5:
             return Goblin()
         elif personagem.nivel <=10:
@@ -16,7 +15,7 @@ def inimigos_aleatorio(personagem, inimigos):
         
         else:
             return random.choice([Golem,Lobo])()
-ss = inimigos_aleatorio
+
 
 def Movimento(personagem):
     while personagem.esta_vivo:
@@ -24,14 +23,12 @@ def Movimento(personagem):
         caminho = int (input (f"Escolha sabiamente   \n 1: para Frente \n 2: para Diereita \n 3: para Esquerda \n "))
 
         if caminho == 1:
-            
-        
-           
+                inimigo = inimigos_aleatorio(personagem)
                 print("Você andou um pouco..")
-                print(f"E logo  encontrou um {ss }!")
-                Batalha(personagem, inimigos)
+                print(f"E logo  encontrou um {inimigo.nome }!")
+                Batalha(personagem, inimigo)
         if caminho == 2:
-            print()
+            print("Você andou um pouco..")
 def atacar(self, inimigos):
         if not self.esta_vivo or not inimigos.esta_vivo:
             return

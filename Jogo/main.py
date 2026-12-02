@@ -14,9 +14,11 @@ print(banner)
 print('Versão v0.1 \n')
 
 
-personagem = Personagem('Atlas')
+
 
 while True:
+    
+    personagem = Personagem('nome')
     print('Bem vindo ao nosso Rpg de texto bora textar macaco!!!')
 
     comeco = int(input('Escolha as Opçoes:\n 1- Iniciar o Jogo\n  2- Sair\n'))
