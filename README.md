@@ -5,9 +5,9 @@ Um RPG de terminal em Python, criado por dois amigos como projeto de aprendizado
 ## O que já existe
 
 - Personagem com vida, ataque, defesa, experiência e níveis.
-- Inimigos com atributos próprios: goblin, lobo de sangue, jacaré e golem demoníaco.
+- Goblin, lobo de sangue, jacaré e golem demoníaco, cada um com atributos próprios.
 - Ataques especiais para alguns inimigos.
-- Sistema inicial de batalha, fuga e movimentação, ainda em construção.
+- Versões iniciais de movimentação, encontros, combate e fuga.
 
 ## Como executar
 
@@ -17,22 +17,32 @@ Um RPG de terminal em Python, criado por dois amigos como projeto de aprendizado
 python "Jogo/main.py"
 ```
 
-> **Estado atual:** o jogo ainda não inicia corretamente. O arquivo `movimento.py` contém código incompleto, e o fluxo de combate precisa de ajustes. O comando acima será o ponto de entrada após essas correções.
+O jogo está em desenvolvimento: o fluxo de menus e combate ainda precisa de correções, então algumas ações podem não funcionar como esperado.
 
 ## Estrutura do projeto
 
 ```text
-Nova pasta/
-├── main.py        # Ponto de entrada do jogo
+Jogo/
+├── main.py        # Ponto de entrada e menu inicial
 ├── personagem.py  # Personagem, ataques e progressão
 ├── monstros.py    # Inimigos e ataques especiais
-└── movimento.py   # Batalha e movimentação em desenvolvimento
+└── movimento.py   # Movimentação, encontros e combate
 ```
 
 ## Próximos passos
 
-- Corrigir a inicialização e completar o fluxo de batalha.
-- Permitir atacar ou fugir e validar as escolhas do jogador.
-- Completar a movimentação e os encontros com inimigos.
-- Ajustar o equilíbrio dos combates e a progressão de níveis.
+### Corrigir a base
+
+- Manter o mesmo personagem entre as opções do menu e corrigir o retorno ao menu.
+- Organizar os turnos para que cada participante ataque uma vez por rodada.
+- Corrigir o ataque duplo do lobo e o cálculo do golpe especial do golem.
+- Validar as entradas do jogador e completar a movimentação e a fuga.
 - Adicionar testes para as principais regras do jogo.
+
+### Melhorar personagem e monstros
+
+- Testar e ajustar os atributos dos inimigos e os ganhos por nível.
+- Adicionar uma ação de defesa e poções de cura limitadas.
+- Permitir que o jogador escolha melhorias ao subir de nível.
+- Dar habilidades distintas aos monstros, como esquiva para o goblin e uma mordida que dificulte a fuga para o jacaré.
+- Fazer o golem avisar antes de usar um golpe poderoso, permitindo que o jogador reaja.
