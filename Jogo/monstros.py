@@ -38,7 +38,7 @@ class Lobo(Inimigo):
 
         if inimigo.esta_vivo and random.random() < 0.3:
             print("O lobo usa mordida sangrenta! Ataque duplo!")
-        super().atacar(inimigo)
+            super().atacar(inimigo)
 
     def __init__(self):
         super().__init__(
@@ -65,7 +65,7 @@ class Golem(Inimigo):
             return
         if random.random() < 0.01:  # 1% de chance de ocorrer!
             dano = max((1, self.ataque * 4) - inimigo.defesa)
-            inimigo.vida = max(inimigo.vida - dano, 0)
+            inimigo.vida = max(1, inimigo.vida - dano, 0)
             print(f"{self.nome} usa Golpe Mortal!")
             print(f"Vida restante de {inimigo.nome}: {inimigo.vida}")
         else:
