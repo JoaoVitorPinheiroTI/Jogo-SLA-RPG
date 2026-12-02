@@ -5,6 +5,9 @@ import random
 
 
 
+def menu(personagem):
+        while personagem.esta_vivo():
+            input("4: Retornar ao Menu")
 
 def inimigos_aleatorio(personagem):
 
@@ -19,16 +22,24 @@ def inimigos_aleatorio(personagem):
 
 def Movimento(personagem):
     while personagem.esta_vivo:
+        
         print("Para qual caminho deseja seguir")
-        caminho = int (input (f"Escolha sabiamente   \n 1: para Frente \n 2: para Diereita \n 3: para Esquerda \n "))
+        caminho = int (input (f"Escolha sabiamente   \n 1: para Frente \n 2: para Diereita \n 3: para Esquerda \n 4: menu \n "))
 
         if caminho == 1:
-                inimigo = inimigos_aleatorio(personagem)
-                print("Você andou um pouco..")
-                print(f"E logo  encontrou um {inimigo.nome }!")
-                Batalha(personagem, inimigo)
+            inimigo = inimigos_aleatorio(personagem)
+            print("Você andou um pouco..")
+            print(f"E logo  encontrou um {inimigo.nome }!")
+            Batalha(personagem, inimigo)
         if caminho == 2:
             print("Você andou um pouco..")
+            continue
+        if caminho == 3:
+            print("Você andou um pouco..")
+            continue
+        if caminho == 4:
+            return menu
+        
 def atacar(self, inimigos):
         if not self.esta_vivo or not inimigos.esta_vivo:
             return
@@ -52,7 +63,7 @@ def Batalha(personagem, inimigos):
         print(f"\n você encontro {(inimigos_aleatorio)}")
         while personagem.esta_vivo and inimigos.esta_vivo:
         
-            escolha_combate = int (input ("escolha 1-Atacar \n 2-atacar:"))
+            escolha_combate = int (input ("escolha 1-Atacar \n 2-Fugir:\n"))
             if escolha_combate == 1 :
                 print(f"Você encontrou um {(inimigos_aleatorio)}")
                 personagem.atacar(inimigos)

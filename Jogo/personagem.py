@@ -15,6 +15,7 @@ class Personagem:
         return self.vida > 0
 
     def mostrar_status(self):
+        
         print(f"\n--- Status de {self.nome} ---")
         print(f"Vida: {self.vida}/{self.vida_maxima}")
         print(f"Nível: {self.nivel}")

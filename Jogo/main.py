@@ -1,5 +1,5 @@
 from personagem import Personagem
-from movimento import Movimento, Batalha
+from movimento import Movimento
 
 
 banner = r"""
@@ -16,12 +16,12 @@ print('Versão v0.1 \n')
 
 
 
-while True:
+while Personagem.esta_vivo:
     
-    personagem = Personagem('nome')
-    print('Bem vindo ao nosso Rpg de texto bora textar macaco!!!')
+    personagem = Personagem('nome''mostrar_status')
+    print('Bem vindo ao nosso Rpg de texto bora testar macaco!!!')
 
-    comeco = int(input('Escolha as Opçoes:\n 1- Iniciar o Jogo\n  2- Sair\n'))
+    comeco = int(input('Escolha as Opçoes:\n 1- Iniciar o Jogo\n  2- status \n 3-Sair'))
     if comeco == 1: 
         print('Você acorda em um mundo estranho sem se lembra seu nome, olha em volta, e logo encontra um viajante')
         print('Viajante: Ola jovem, dificil encontra alguem por aqui, qual seu nome?')
@@ -29,12 +29,14 @@ while True:
         print(f'bem vindo {personagem.nome}')
         Movimento(personagem)
         
+    elif comeco == 2 :
+
+        personagem.mostrar_status()
         
     
-    elif comeco == 2:
+    elif comeco == 3:
         break
 
-    
-        
+
 
 
