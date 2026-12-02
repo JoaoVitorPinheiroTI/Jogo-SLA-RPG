@@ -4,15 +4,14 @@ from personagem import Personagem
 
 
 personagem = Personagem
-inimigo = Goblin(), Lobo(), Jacare(), Golem()
-def esta_vivo(self):
-        return self.vida > 0
-def inimigo_aleatorio(personagem, inimigo):
+inimigos = Goblin(), Lobo(), Jacare(), Golem()
+
+def inimigo_aleatorio(personagem, inimigos):
     while personagem.nivel:
         if personagem.nivel <=5:
-            return Goblin()
+            return inimigos(Goblin())
         elif personagem.nivel <=10:
-            return random.choice([Goblin,Lobo,Jacare])()
+            return inimigos (random.choice([Goblin,Lobo,Jacare])())
         
         else:
             return random.choice([Golem,Lobo])()
@@ -26,25 +25,43 @@ def Movimento(personagem):
             
         
            
-                print('Você andou um pouco..')
-                print(f'E logo  encontrou um {(inimigo_aleatorio)}!')
-                Batalha(personagem, inimigo)
+                print("Você andou um pouco..")
+                print(f"E logo  encontrou um {(inimigo_aleatorio)}!")
+                Batalha(personagem, inimigos)
         if caminho == 2:
             print()
+def atacar(self, inimigo):
+        if not self.esta_vivo or not inimigo.esta_vivo:
+            return
 
+        # Garante que o ataque cause pelo menos 1 de dano.
+        dano = max(1, self.ataque - inimigo.defesa)
+        inimigo.vida = max(0, inimigo.vida - dano)
+
+        print(
+            f"{self.nome} causou {dano} de dano em {inimigo.nome} "
+            f"(vida restante: {inimigo.vida})"
+        )
+
+        if not inimigo.esta_vivo:
+            self.xp += inimigo.xp_dado
+            print(f"{inimigo.nome} foi derrotado! +{inimigo.xp_dado} XP")
+            self.meu_nivel()
+
+            
 def Batalha(personagem, inimigo):
-        print(f'\n você encontro {(inimigo_aleatorio)}')
+        print(f"\n você encontro {(inimigo_aleatorio)}")
         while personagem and inimigo:
         
-            escolha_combate = int (input ('escolha 1-Atacar \n 2-atacar:'))
+            escolha_combate = int (input ("escolha 1-Atacar \n 2-atacar:"))
             if escolha_combate == 1 :
-                print(f'Você encontrou um {(inimigo_aleatorio)}')
+                print(f"Você encontrou um {(inimigo_aleatorio)}")
                 personagem.atacar(inimigo)
-                print(f'Você deu({personagem.atacar})')
-                if inimigo(esta_vivo):
-                    inimigo.atacar(personagem)
+                print(f"Você deu({personagem.atacar})")
+                if inimigos.esta_vivo:
+                    inimigos.atacar(personagem)
                 if personagem.esta_vivo:
-                    continue
+                    personagem.atacar(inimigo)
 
 
             
@@ -54,11 +71,11 @@ def Batalha(personagem, inimigo):
                     if inimigo.esta_vivo:
                         inimigo.atacar(personagem)
                     if personagem.vida <=5 :
-                        print('você morreu KKKKK')
+                        print("você morreu KKKKK")
                         return
 
                 if dado >3 :
-                    print (f'Você escapou do inimigo')
+                    print (f"Você escapou do inimigo")
                     return 
         
 

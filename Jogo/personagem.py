@@ -1,3 +1,6 @@
+from monstros import Inimigo
+inimigo = Inimigo
+
 class Personagem:
     def __init__(self, nome, vida=100, ataque=10, defesa=5):
         self.nome = nome
@@ -36,7 +39,7 @@ class Personagem:
         if not inimigo.esta_vivo:
             self.xp += inimigo.xp_dado
             print(f"{inimigo.nome} foi derrotado! +{inimigo.xp_dado} XP")
-            self.meu_nivel()
+            self.meu_nivel()   
 
     def meu_nivel(self):
         while self.xp >= 100:
