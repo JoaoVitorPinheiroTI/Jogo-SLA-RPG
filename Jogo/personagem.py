@@ -1,3 +1,4 @@
+import random
 
 
 class Personagem:
@@ -25,6 +26,12 @@ class Personagem:
 
     def atacar(self, inimigo):
         if not self.esta_vivo or not inimigo.esta_vivo:
+            return
+
+        chance_esquiva = getattr(inimigo, 'chance_esquiva', 0)
+
+        if random.random() < chance_esquiva:
+            print(f'{inimigo.nome} esquivou do ataque!')
             return
 
         # Garante que o ataque cause pelo menos 1 de dano.

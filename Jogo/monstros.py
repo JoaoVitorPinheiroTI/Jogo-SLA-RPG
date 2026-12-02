@@ -28,6 +28,7 @@ class Inimigo:
 class Goblin(Inimigo):
     def __init__(self):
         super().__init__(nome="goblin", vida=40, ataque=8, defesa=3, xp_dado=30)
+        self.chance_esquiva = 0.15      #tem 15% de chance de se esquivar! hehe
 
 
 class Lobo(Inimigo):
