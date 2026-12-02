@@ -10,6 +10,8 @@ class Personagem:
         self.defesa = defesa
         self.nivel = 1
         self.xp = 0
+        self.defendendo = False
+        self.pocoes = 3
 
     @property
     def esta_vivo(self):
@@ -46,7 +48,28 @@ class Personagem:
         if not inimigo.esta_vivo:
             self.xp += inimigo.xp_dado
             print(f"{inimigo.nome} foi derrotado! +{inimigo.xp_dado} XP")
-            self.meu_nivel()   
+            self.meu_nivel()
+
+    def defender(self):
+        self.defendendo = True
+        print(f"{self.nome} se preparou para defender o próximo golpe!")
+
+    def usar_pocao(self):
+        if self.pocoes <= 0:
+            print("Você não tem mais poções!")
+            return False
+
+        if self.vida == self.vida_maxima:
+            print("Sua vida já está cheia!")
+            return False
+
+        self.pocoes -= 1
+        self.vida = min(self.vida + 30, self.vida_maxima)
+        print(f"{self.nome} usou uma poção! Vida: {self.vida}/{self.vida_maxima}")
+        print(f"Poções restantes: {self.pocoes}")
+        return True
+
+   
 
     def meu_nivel(self):
         while self.xp >= 100:

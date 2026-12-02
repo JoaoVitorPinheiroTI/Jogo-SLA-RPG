@@ -18,6 +18,10 @@ class Inimigo:
         if not self.esta_vivo or not inimigo.esta_vivo:
             return
         dano = max(1, self.ataque - inimigo.defesa)
+        if inimigo.defendendo:
+            dano = max(1, dano // 2)
+            inimigo.defendendo = False
+            print(f"{inimigo.nome} defendeu parte do ataque!")
         inimigo.vida = max(0, inimigo.vida - dano)
         print(
     f"{self.nome} causou {dano} de dano em {inimigo.nome}! "
