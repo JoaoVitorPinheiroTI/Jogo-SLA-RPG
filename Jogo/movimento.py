@@ -7,7 +7,7 @@ import random
 
 def menu(personagem):
         while personagem.esta_vivo():
-            input("4: Retornar ao Menu")
+            input("4: Retornar ao Menu\n")
 
 def inimigos_aleatorio(personagem):
 
@@ -33,7 +33,7 @@ def Movimento(personagem):
             Batalha(personagem, inimigo)
         if caminho == 2:
             print("Você andou um pouco..")
-            continue
+            Dugeon(personagem)
         if caminho == 3:
             print("Você andou um pouco..")
             continue
@@ -57,21 +57,33 @@ def atacar(self, inimigos):
             self.xp += inimigos.xp_dado
             print(f"{inimigos.nome} foi derrotado! +{inimigos.xp_dado} XP")
             self.meu_nivel()
+def Dugeon(personagem):
+        print('você se depara com um caminho escondido por vinhas, vocÊ sente perigo mas tabem que possoui algum tesouro')
+        escolha = input('Como vocÊ gostaria de prosseguir:\n 1:Cortar as vinhas\n 2:Voltar por onde Veio \n')
+        inimigos = Golem()
+        if escolha == 1:
+            print(f"Você encontrou um {(inimigos.nome)}")
+    
+            if inimigos.esta_vivo:
+                inimigos.atacar(personagem)
+            if personagem.esta_vivo:
+                personagem.atacar(inimigos)
+                            
 
-            
+
 def Batalha(personagem, inimigos):
-        print(f"\n você encontro {(inimigos_aleatorio)}")
+        inimigo = inimigos_aleatorio(personagem)
+        print(f"\n você encontrou {inimigo.nome}")
         while personagem.esta_vivo and inimigos.esta_vivo:
         
-            escolha_combate = int (input ("escolha 1-Atacar \n 2-Fugir:\n"))
+            escolha_combate = int (input ("\nescolha \n 1-Atacar: \n 2-Fugir:\n"))
             if escolha_combate == 1 :
-                print(f"Você encontrou um {(inimigos_aleatorio)}")
-                personagem.atacar(inimigos)
-                print(f"Você deu({personagem.atacar})")
+                
                 if inimigos.esta_vivo:
                     inimigos.atacar(personagem)
                 if personagem.esta_vivo:
                     personagem.atacar(inimigos)
+                
 
 
             

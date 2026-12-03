@@ -42,12 +42,13 @@ class Personagem:
 
         print(
             f"{self.nome} causou {dano} de dano em {inimigo.nome} "
-            f"(vida restante: {inimigo.vida})"
+            f"(vida Goblin: {inimigo.vida}/{inimigo.vida_maxima})"
         )
 
         if not inimigo.esta_vivo:
             self.xp += inimigo.xp_dado
             print(f"{inimigo.nome} foi derrotado! +{inimigo.xp_dado} XP")
+            print(f'Você possui {self.xp} XP\n Nivel {self.nivel}')
             self.meu_nivel()
 
     def defender(self):

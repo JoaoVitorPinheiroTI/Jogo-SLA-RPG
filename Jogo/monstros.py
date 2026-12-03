@@ -25,7 +25,7 @@ class Inimigo:
         inimigo.vida = max(0, inimigo.vida - dano)
         print(
     f"{self.nome} causou {dano} de dano em {inimigo.nome}! "
-    f"Vida restante: {inimigo.vida}/{inimigo.vida_maxima}"
+    f"Vida restante: ({inimigo.vida}/{inimigo.vida_maxima})"
 )
 
 

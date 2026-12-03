@@ -21,7 +21,7 @@ while Personagem.esta_vivo:
     personagem = Personagem('nome''mostrar_status')
     print('Bem vindo ao nosso Rpg de texto bora testar macaco!!!')
 
-    comeco = int(input('Escolha as Opçoes:\n 1- Iniciar o Jogo\n  2- status \n 3-Sair'))
+    comeco = int(input('Escolha as Opçoes:\n 1- Iniciar o Jogo\n 2- status \n 3-Sair\n'))
     if comeco == 1: 
         print('Você acorda em um mundo estranho sem se lembra seu nome, olha em volta, e logo encontra um viajante')
         print('Viajante: Ola jovem, dificil encontra alguem por aqui, qual seu nome?')
