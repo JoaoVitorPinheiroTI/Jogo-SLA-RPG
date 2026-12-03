@@ -14,11 +14,12 @@ print(banner)
 print('Versão v0.1 \n')
 
 
-
+criar = input('crie seu personagem 1guerreiro  2 mago 3arqueiro')
+cria= Personagem('nome')
 
 while Personagem.esta_vivo:
     
-    personagem = Personagem('nome''mostrar_status')
+    personagem = Personagem('nome','mostrar_status')
     print('Bem vindo ao nosso Rpg de texto bora testar macaco!!!')
 
     comeco = int(input('Escolha as Opçoes:\n 1- Iniciar o Jogo\n 2- status \n 3-Sair\n'))
